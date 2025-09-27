@@ -1,0 +1,246 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(45deg, #00031e, #000000, #120022);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  color: #fff;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    text-align: left;
+    padding: 1rem 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+.sections {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.section {
+  width: 42vw;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1rem;
+  backdrop-filter: blur(20px);
+  background: rgba(15, 0, 30, 0.35);
+  border: 3px solid rgba(33, 0, 49, 0.499);
+  cursor: pointer;
+  user-select: none;
+  position: absolute;
+  top: 50%;
+  transition: width 0.4s ease, left 0.4s ease, right 0.4s ease, transform 0.4s ease;
+  z-index: 10;
+}
+
+.is-on-top {
+    z-index: 100;
+}
+
+.sendSection {
+  left: 7vw;
+  transform: translateY(-50%);
+  box-shadow: 0 8px 52px 0 rgba(81, 31, 135, 0.37);
+}
+
+.receiveSection {
+  right: 7vw;
+  transform: translateY(-50%);
+  box-shadow: 0 8px 52px 0 rgba(31, 50, 135, 0.37);
+}
+
+.section:not(.expanded):hover {
+  transform: translateY(-50%) scale(1.02);
+}
+
+.sectionLabel {
+    font-size: 1.5rem;
+    font-weight: lighter;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: opacity 0.3s;
+}
+
+.section.expanded {
+  width: 80vw;
+  height: 70vh;
+  max-width: 1200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: default;
+}
+
+.sections.modal-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 50;
+}
+
+.closeBtn,
+.expandedContent {
+  display: none;
+}
+
+.section.expanded .closeBtn {
+  display: block;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+  font-weight: 300;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.section.expanded .closeBtn:hover {
+  color: #fff;
+}
+
+.section.expanded .expandedContent {
+  display: block;
+  text-align: center;
+}
+
+.file-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section.expanded .sectionLabel {
+  opacity: 0;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 20px 5px;
+    background-color: #802fa1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.file-label:hover {
+    background-color: #a261bb;
+}
+
+.upload-button {
+    display: none; 
+    padding: 10px 25px;
+    margin: 20px 5px;
+    background-color: #0037cd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.upload-button:hover {
+    background-color: #264eff;
+}
+
+/* --- ADD THESE NEW STYLES --- */
+
+/* Styling for the generic file preview area */
+.file-preview {
+    display: none; /* Hidden by default */
+    margin-top: 20px;
+    padding: 15px;
+    max-width: 90%;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.2);
+    text-align: left;
+    word-wrap: break-word; /* Ensure long file names wrap */
+    font-size: 0.9rem;
+}
+
+.file-preview p {
+    margin: 8px 0;
+}
+
+.file-preview strong {
+    color: #bdbdbd;
+}
+
+/* Custom popup modal for session type selection */
+.session-type-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.session-type-modal .modal-content {
+  background: rgba(10, 0, 31, 0.98);
+  border-radius: 12px;
+  padding: 2.5rem 2rem 2rem 2rem;
+  box-shadow: 0 8px 40px 0 rgba(14, 0, 30, 0.37);
+  min-width: 320px;
+  max-width: 90vw;
+  text-align: center;
+  color: #fff;
+}
+.session-type-modal h3 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+.session-type-modal .modal-btn {
+  margin: 1.5rem 1rem 0 1rem;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #802fa1;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.session-type-modal .modal-btn:hover {
+  background: #a261bb;
+}

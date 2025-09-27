@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FileShare</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>FileShare</h1>
+    </header>
+
+    <div class="sections">
+
+        <div class="section sendSection">
+            <span class="sectionLabel">Send File</span>
+            <button class="closeBtn">&times;</button>
+            <div class="expandedContent">
+                <h2>Sending a File</h2>
+                <p>Choose any file to confirm its details before uploading.</p>
+                
+                <input type="file" id="file-input" style="display: none;">
+                <label for="file-input" class="file-label">Choose File</label>
+                
+                <button id="upload-btn" class="upload-button">Upload</button>
+
+                <div id="file-details" class="file-details">
+                    <div id="file-preview" class="file-preview"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section receiveSection">
+            <span class="sectionLabel">Receive File</span>
+            <button class="closeBtn">&times;</button>
+            <div class="expandedContent">
+                <h2>Receiving a File</h2>
+                <div id="receive-area">
+                  <label for="receive-code-input"><strong>Enter 6-digit code:</strong></label>
+                  <input id="receive-code-input" type="text" maxlength="6" pattern="[0-9]{6}" style="margin: 0 10px; width: 90px; text-align: center; font-size: 1.1rem; border-radius: 4px; border: 1px solid #ccc;" />
+                  <button id="receive-btn" class="upload-button" style="display:inline-block;">Connect</button>
+                  <div id="receive-status" style="margin-top: 18px;"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
